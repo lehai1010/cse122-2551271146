@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background: #e9eef6;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1e293b;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 118, 110, 0.15);
+}
+
+.the-form header {
+  background: #0f766e;
+  color: #FFFFFF;
+  padding: 20px 26px;
+}
+
+.the-form header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.the-form header p {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.92;
+}
+
+.the-form form {
+  padding: 26px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.o-nhap {
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: #1e293b;
+  background: #FFFFFF;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #0f766e;
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.dong-doi {
+  align-items: center;
+}
+
+.dong-doi input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  justify-self: center;
+}
+
+.dong-doi label {
+  margin-bottom: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #475569;
+}
+
+.hang-nut {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  padding: 11px 24px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input[type="submit"] {
+  background: #0f766e;
+  color: #FFFFFF;
+}
+
+input[type="submit"]:hover {
+  background: #0d655e;
+}
+
+input[type="reset"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+input[type="reset"]:hover {
+  background: #cbd5e1;
+}

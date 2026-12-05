@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "TP Arial", Arial, sans-serif;
+    background: #eef2f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.the-cv {
+    width: 860px;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(13, 63, 122, 0.25);
+}
+
+/* ===== Cột trái ===== */
+.cot-trai {
+    background: linear-gradient(180deg, #1565C0, #0d3f7a);
+    color: #ffffff;
+    padding: 30px 22px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    background: #ffffff;
+    color: #1565C0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 auto 18px;
+}
+
+.ho-ten {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.chuc-danh {
+    text-align: center;
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+.lien-he {
+    list-style: none;
+    margin-top: 26px;
+}
+
+.lien-he li {
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+.lien-he .ic {
+    display: inline-block;
+    width: 22px;
+    text-align: center;
+    margin-right: 6px;
+}
+
+/* ===== Cột phải ===== */
+.cot-phai {
+    background: #ffffff;
+    padding: 26px 30px;
+}
+
+.cot-phai section {
+    margin-bottom: 18px;
+}
+
+.cot-phai h3 {
+    color: #1565C0;
+    font-size: 17px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e3ebf5;
+    margin-bottom: 10px;
+}
+
+.cot-phai p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.ky-nang {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ky-nang li {
+    border-radius: 999px;
+    background: #eaf2fb;
+    color: #1565C0;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+}
+
+.lien-ket a {
+    color: #1565C0;
+}
