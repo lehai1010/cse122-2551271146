@@ -1,0 +1,119 @@
+/* Bài 20 — Phòng thí nghiệm hiệu ứng ảnh: CSS3 filter/transform + SVG Filter */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền đen xanh rất tối; flex CỘT canh giữa: khung ảnh rồi tới hàng nút */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px 60px;
+    background: #070c11;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+/* Khung trưng bày ảnh: xám đậm #1c2226 nổi trên nền đen, rộng tối đa 680px */
+.khung-anh {
+    width: 680px;
+    max-width: 100%;
+    padding: 28px 36px 24px;
+    background: #1c2226;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* Ảnh hoa hồng: hiển thị 260px, margin auto canh giữa.
+   transition cho filter/transform/opacity => khi script đổi class
+   .hieu-ung-*, ảnh CHUYỂN hiệu ứng mượt trong 0.4s thay vì giật cóc */
+.khung-anh img {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    transition: filter 0.4s ease, transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Chữ nghệ thuật "Special For You" ánh kim — MẸO 3 bước:
+   1) background: gradient vàng đồng 3 chặng (sáng -> vàng -> nâu)
+   2) background-clip:text (kèm tiền tố -webkit-) => cắt nền theo HÌNH CHỮ
+   3) color:transparent => chữ trong suốt, chỉ còn gradient lộ ra */
+.chu-nghe {
+    margin-top: 14px;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 40px;
+    font-style: italic;
+    background: linear-gradient(180deg, #f9e79b 0%, #d4af37 45%, #8a6d1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Thanh điều khiển 13 nút: flex WRAP — tự xuống dòng khi hẹp, canh giữa */
+.thanh-nut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    max-width: 1040px;
+}
+
+/* Nút mặc định: nền xám đen, viền xám, hover sáng hơn (transition 0.25s) */
+.thanh-nut button {
+    padding: 10px 24px;
+    background: #1d272d;
+    color: #e6edf3;
+    border: 1px solid #30393f;
+    border-radius: 8px;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.thanh-nut button:hover {
+    background: #2a353d;
+}
+
+/* Nút ĐANG CHỌN (script thêm class "chon"): tô xanh dương */
+.thanh-nut button.chon {
+    background: #0d6efd;
+    border-color: #0d6efd;
+    color: #FFFFFF;
+}
+
+/* ===== 13 hiệu ứng ảnh — script chỉ đổi class, CSS chứa định nghĩa =====
+   Quy ước: gán class nào => bật đúng bộ lọc tương ứng trên <img id="anh"> */
+
+/* Gray: grayscale(1) — bỏ hết màu, còn trắng đen */
+.hieu-ung-gray       { filter: grayscale(1); }
+/* Xray: trắng đen + đảo màu + tăng tương phản => như phim X-quang */
+.hieu-ung-xray       { filter: grayscale(1) invert(1) contrast(1.6); }
+/* Invert: đảo ngược mọi kênh màu (ảnh âm bản) */
+.hieu-ung-invert     { filter: invert(1); }
+/* FlipH: transform scaleX(-1) — LẬT GƯƠNG theo trục đứng (trái<->phải) */
+.hieu-ung-fliph      { transform: scaleX(-1); }
+/* FlipV: scaleY(-1) — lật ngược dọc (trên<->dưới) */
+.hieu-ung-flipv      { transform: scaleY(-1); }
+/* Glow: 2 lớp drop-shadow offset 0, blur lớn, màu vàng => quầng sáng phát quang */
+.hieu-ung-glow       { filter: drop-shadow(0 0 14px #ffd54f) drop-shadow(0 0 28px #ffb300); }
+/* Shadow: drop-shadow đổ lệch 8/8px, mờ 6px — bóng đổ mềm kinh điển */
+.hieu-ung-shadow     { filter: drop-shadow(8px 8px 6px rgba(0, 0, 0, 0.8)); }
+/* Bold Shadow: offset 12/12, blur 0 => bóng ĐẶC không mờ, kiểu sticker/cartoon */
+.hieu-ung-bold-shadow{ filter: drop-shadow(12px 12px 0 #000000); }
+/* DropShadow: offset 15/15 + blur 10 — bóng dài, xa nguồn sáng */
+.hieu-ung-dropshadow { filter: drop-shadow(15px 15px 10px #000000); }
+/* Blur: làm mờ bán kính 4px (trung bình hộp các pixel lân cận) */
+.hieu-ung-blur       { filter: blur(4px); }
+/* Wave: tham chiếu BỘ LỌC SVG đặt trong HTML — id="song"
+         (feTurbulence + feDisplacementMap động, xem index.html) */
+.hieu-ung-wave       { filter: url(#song); }
+/* Mask: trắng đen + mờ 55% + sáng 1.3x => như lớp ảnh mờ sau watermark */
+.hieu-ung-mask       { filter: grayscale(1) opacity(0.55) brightness(1.3); }
+/* Alpha: chỉ giảm opacity còn 0.3 — ảnh "tàng hình" 70% */
+.hieu-ung-alpha      { filter: opacity(0.3); }

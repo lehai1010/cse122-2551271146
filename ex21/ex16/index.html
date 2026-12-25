@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 16: Ứng dụng Quản lý danh sách việc cần làm (Todo List)</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- article.ung-dung: khung ứng dụng dạng "thẻ" nền trắng Bo góc -->
+    <article class="ung-dung">
+        <!-- 1. Phần đầu: nền tím đậm, chữ trắng -->
+        <header>
+            <h1>Danh sách việc cần làm</h1>
+            <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+        </header>
+
+        <!-- 2. Thanh nhập: <form> hỗ trợ cả nút Thêm lẫn phím Enter
+             (button type="submit" => Enter trong ô input cũng kích hoạt submit) -->
+        <form class="thanh-nhap" id="form-them">
+            <!-- Ô nhập nội dung công việc; autocomplete="off" chặn trình duyệt gợi ý lại -->
+            <input type="text" id="o-nhap" placeholder="Nhập công việc mới..." autocomplete="off">
+            <button type="submit">Thêm</button>
+        </form>
+
+        <!-- 3. Danh sách công việc: các <li> được kết xuất từ mảng trạng thái trong script.js -->
+        <ul id="danh-sach"></ul>
+
+        <!-- 4. Chân danh sách: bộ đếm tự động (script cập nhật textContent mỗi lần render) -->
+        <div class="chan-trang" id="chan-trang">Còn 0 việc chưa hoàn thành</div>
+    </article>
+
+    <!-- Nhúng JavaScript ở cuối body để DOM đã tải xong trước khi chạy -->
+    <script src="js/script.js"></script>
+</body>
+</html>

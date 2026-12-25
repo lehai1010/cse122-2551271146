@@ -1,0 +1,192 @@
+/* Bài 24 — Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+   Kỹ thuật: Grid 3 cột ngoài + Flexbox dọc trong mỗi thẻ + hover lift */
+
+/* Reset margin/padding + box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Nền tím-indigo rất nhạt #eef2ff — tông thương hiệu */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #eef2ff;
+    color: #0f172a;
+    padding: 48px 24px 72px;
+}
+
+/* ===== Đầu trang ===== */
+.dau-trang {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.dau-trang h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+/* Mô tả phụ xám nhạt */
+.mo-dau {
+    font-size: 18px;
+    color: #64748b;
+}
+
+/* ===== Lưới 3 gói =====
+   repeat(3, 1fr) : 3 cột đều;
+   align-items: stretch : cả 3 thẻ cao bằng nhau (mặc định grid đã stretch,
+                          ghi rõ cho dễ hiểu);
+   max-width 1200px + margin auto : bảng giá canh giữa trang */
+.bang-gia {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== Thẻ gói (Flexbox dọc) =====
+   flex-direction:column : xếp nhãn->tên->giá->quyền lợi->nút từ trên xuống;
+   border 2px TRANSPARENT : chổ sẵn cho viền tím của gói hot —
+                           đổi màu viền không làm thẻ nhích kích thước;
+   transition transform/box-shadow : hover NÂNG THẺ mượt */
+.plan {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover: translateY(-6px) — thẻ BAY LÊN 6px như nam châm bị hút */
+.plan:hover {
+    transform: translateY(-6px);
+}
+
+/* Gói Pro nổi bật ở giữa: viền tím #4f46e5, thường trực nâng -10px
+   (cao hơn 2 gói kia), bóng tím loang => mặc định đã "nhảy" khỏi hàng */
+.plan.hot {
+    border: 2px solid #4f46e5;
+    transform: translateY(-10px);
+    box-shadow: 0 16px 34px rgba(79, 70, 229, 0.22);
+}
+
+/* Hot:hover nâng tiếp lên -14px */
+.plan.hot:hover {
+    transform: translateY(-14px);
+}
+
+/* ===== Nhãn gói =====
+   align-self:center : thẻ là flex DỌC nên align-self chi phối TRỤC NGANG
+   — viên nhộng tự canh giữa;
+   border-radius 999px + UPPERCASE + letter-spacing : kiểu badge chuyên nghiệp */
+.huy-hieu {
+    align-self: center;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+/* Tên gói */
+.ten-goi {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 14px;
+}
+
+/* ===== Giá ===== */
+.gia {
+    margin-bottom: 24px;
+}
+
+/* Con số giá: cực lớn + siêu đậm — point sold chính của thẻ */
+.cong-so {
+    font-size: 46px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* Đơn vị "đ / k/tháng / tr/tháng": nhỏ xám, bám sát sau số */
+.don-vi {
+    font-size: 17px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 4px;
+}
+
+/* ===== Danh sách quyền lợi =====
+   list-style:none : bỏ bullet mặc định;
+   flex:1 : QUYỀN LỢI GIÃN CHIẾM MỌI CHỖ DƯ — nhờ thế NÚT CTA luôn
+   nằm ĐÁY thẻ thẳng hàng 3 gói dù số lượng li khác nhau (3/4/3) */
+.quyen-loi {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 26px;
+}
+
+.quyen-loi li {
+    font-size: 17px;
+    color: #334155;
+    padding: 8px 0;
+}
+
+/* ===== Nút CTA =====
+   display:block + text-decoration:none : <a> giả thành nút bấm full-rộng thẻ;
+   padding 15px 0 : cao đều, chữ canh giữa theo block */
+.nut {
+    display: block;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 15px 0;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nut:hover {
+    background: #e2e8f0;
+}
+
+/* Nút CHÍNH (gói hot): nền tím thương hiệu, chữ trắng */
+.nut-chinh {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.nut-chinh:hover {
+    background: #4338ca;
+}
+
+/* ===== Màn hình hẹp (≤768px) =====
+   1 cột dọc cho mobile; BỎ transform của gói hot (-10px) vì xếp dọc rồi
+   thì offset làm lệch nhịp; hover thống nhất -6px */
+@media (max-width: 768px) {
+    .bang-gia {
+        grid-template-columns: 1fr;
+    }
+
+    .plan.hot {
+        transform: none;
+    }
+
+    .plan.hot:hover {
+        transform: translateY(-6px);
+    }
+}

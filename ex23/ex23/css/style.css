@@ -1,0 +1,91 @@
+/* Bài 23 — Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom */
+
+/* Reset margin/padding mặc định của mọi thẻ + box-sizing tiên tiến */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Nền xanh kem rất nhạt, chữ than đậm */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f7faff;
+    color: #0f172a;
+    padding: 32px 20px 48px;
+}
+
+/* ===== Đầu trang ===== */
+.dau-trang {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.dau-trang h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+/* Dòng mô tả: xám nhạt nhỏ hơn tiêu đề */
+.mo-dau {
+    font-size: 17px;
+    color: #64748b;
+}
+
+/* ===== Lưới ảnh 3 cột =====
+   repeat(3, 1fr): 3 cột đều nhau; gap 20px;
+   max-width 1280px + margin auto => lưới canh giữa, không giãn vô hạn */
+.luoi-anh {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ===== Ô ảnh (figure) =====
+   position:relative : làm MỐC cho .lop-phu absolute bên trong;
+   overflow:hidden   : KỸ THUẬT QUAN TRỌNG — khi img scale(1.12) phình ra,
+                       phần tràn bị CẮT theo khung Bo góc, ảnh không đè ô bên;
+   Bo góc + bóng nhẹ tạo thẻ ảnh nghệ thuật */
+.o-anh {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* Ảnh: lấp đầy ô, cao CỐ ĐỊNH 180px;
+   object-fit:cover : phủ khung bằng cách PHÓNG + CẮT (không méo tỉ lệ);
+   transition : chỉ khai báo ở img — quy định MƯỢT khi transform đổi */
+.o-anh img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+/* Phóng to mượt khi rê chuột: con trai img của figure:hover được scale 1.12.
+   Vì figure có overflow:hidden nên chỉ thấy vùng zoom trong khung */
+.o-anh:hover img {
+    transform: scale(1.12);
+}
+
+/* ===== Lớp phủ tên địa danh (figcaption) =====
+   absolute bám 3 cạnh đáy ô; padding-top 28px lớn hơn chữ => vùng gradient dày;
+   background linear-gradient "từ dưới đen 70% -> trên trong suốt" =>
+   chữ trắng đáy đọc rõ mà không che hẳn ảnh */
+.lop-phu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 16px 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}

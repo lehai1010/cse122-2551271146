@@ -1,0 +1,71 @@
+/* Bài 19 — Trang địa danh Mũi Né: Grid "ảnh trái 300px – chữ phải" */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền trắng, chữ đen, font báo chí Times New Roman */
+body {
+    margin: 0;
+    padding: 28px 32px 40px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Bố cục 2 cột: cột trái ảnh cố định 300px, cột phải linh hoạt 1fr;
+   align-items:start để khối chữ không bị kéo giãn theo chiều cao ảnh */
+.hai-cot {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* Ảnh đồi cát: đầy cột 300px, giữ tỉ lệ gốc (height:auto),
+   Bo góc + bóng đổ tạo cảm giác nổi khỏi nền */
+.hai-cot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Tiêu đề vàng đồng #C9A227 với BÓNG ĐỔ KÉP (2 lớp text-shadow):
+   - lớp 1: -1px -1px màu trắng 90% => viền sáng phía trên-trái (chữ nổi);
+   - lớp 2: +3px +3px mờ đen 25% => bóng đổ phía dưới-phải (đổ bóng thật).
+   Hai hướng ngược nhau tạo hiệu ứng chữ dập nổi trên nền trắng */
+h1 {
+    margin: 0 0 20px;
+    color: #C9A227;
+    font-size: 28px;
+    text-shadow: -1px -1px 0 rgba(255, 255, 255, 0.9), 3px 3px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* Khung nội dung: viền NÉT ĐỨT (dashed) cam #E07B00, Bo góc 8px */
+.khung-noi-dung {
+    border: 2px dashed #E07B00;
+    border-radius: 8px;
+    padding: 22px 28px;
+}
+
+/* Đoạn văn trong khung: canh đều 2 lề, giãn dòng rộng */
+.khung-noi-dung p {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.75;
+    text-align: justify;
+}
+
+/* Bỏ margin đoạn cuối để khoảng đệm đáy khung đều với các cạnh */
+.khung-noi-dung p:last-child {
+    margin-bottom: 0;
+}
+
+/* Tô nổi bật từ khóa địa danh: đỏ đậm #C62828 + in đậm */
+.tu-khoa {
+    color: #C62828;
+    font-weight: bold;
+}

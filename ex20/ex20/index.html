@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 20: Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bộ lọc SVG "sóng" cho hiệu ứng Wave — kích thước 0 nên vô hình,
+         chỉ được ảnh tham chiếu qua filter: url(#song) trong CSS -->
+    <svg width="0" height="0">
+        <filter id="song">
+            <!-- feTurbulence: sinh nhiễu fractal (như màn_tv nhiễu sóng) làm "bản đồ biến dạng".
+                 baseFrequency: tần số nhiễu ngang/dọc; numOctaves: số lớp chồng;
+                 seed: hạt giống ngẫu nhiên; result="noise": đặt tên output -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3" result="noise">
+                <!-- <animate>: làm baseFrequency dao động 6s một vòng lặp vô hạn
+                     => lớp nhiễu "chảy" liên tục, ảnh rung như đang xem qua mặt nước -->
+                <animate attributeName="baseFrequency" dur="6s" values="0.012 0.05;0.02 0.08;0.012 0.05" repeatCount="indefinite"/>
+            </feTurbulence>
+            <!-- feDisplacementMap: lấy kênh màu của "noise" để LECH DỊCH điểm ảnh
+                 của ảnh gốc (scale=22 px tối đa) => ảnh bị uốn thành hình sóng -->
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="22"/>
+        </filter>
+    </svg>
+
+    <!-- Khung trưng bày: ảnh hoa hồng + chữ nghệ thuật -->
+    <div class="khung-anh">
+        <!-- class="hieu-ung-gray": hiệu ứng khởi đầu; script đổi class này mỗi lần bấm nút -->
+        <img id="anh" class="hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng">
+        <!-- Chữ ánh kim: CSS dùng gradient + background-clip:text -->
+        <div class="chu-nghe">Special For You</div>
+    </div>
+
+    <!-- Thanh điều khiển 13 nút. Mỗi nút mang data-hieu-ung — script đọc
+         thuộc tính này để ghép thành class CSS "hieu-ung-<ten>" gán cho ảnh -->
+    <div class="thanh-nut" id="thanh-nut">
+        <button type="button" class="chon" data-hieu-ung="gray">Gray</button>
+        <button type="button" data-hieu-ung="xray">Xray</button>
+        <button type="button" data-hieu-ung="invert">Invert</button>
+        <button type="button" data-hieu-ung="fliph">FlipH</button>
+        <button type="button" data-hieu-ung="flipv">FlipV</button>
+        <button type="button" data-hieu-ung="glow">Glow</button>
+        <button type="button" data-hieu-ung="shadow">Shadow</button>
+        <button type="button" data-hieu-ung="bold-shadow">Bold Shadow</button>
+        <button type="button" data-hieu-ung="dropshadow">DropShadow</button>
+        <button type="button" data-hieu-ung="blur">Blur</button>
+        <button type="button" data-hieu-ung="wave">Wave</button>
+        <button type="button" data-hieu-ung="mask">Mask</button>
+        <button type="button" data-hieu-ung="alpha">Alpha</button>
+    </div>
+
+    <!-- Nhúng JavaScript ở cuối body để DOM đã tải xong trước khi chạy -->
+    <script src="js/script.js"></script>
+</body>
+</html>

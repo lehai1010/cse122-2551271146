@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Thư viện ảnh — Hiệu ứng Hover</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Khối đầu trang: tiêu đề + dòng hướng dẫn sử dụng -->
+    <header class="dau-trang">
+        <h1>Thư viện ảnh — Hiệu ứng Hover</h1>
+        <p class="mo-dau">Rê chuột lên ảnh để thấy hiệu ứng phóng to (zoom) và lớp phủ chú thích.</p>
+    </header>
+
+    <!-- Lưới ảnh 3 cột × 2 hàng (CSS Grid).
+         Mỗi ô là <figure> (hình + chú thích — đúng ngữ nghĩa thư viện ảnh):
+         - <img>  : ảnh địa danh, alt mô tả phục vụ SEO/screen reader
+         - <figcaption class="lop-phu">: lớp phủ tên địa danh ở ĐÁY Ô,
+           định vị absolute (xem .lop-phu trong CSS)
+         Hover toàn figure => img scale(1.12), chú thích hiện gradient -->
+    <main class="luoi-anh">
+        <figure class="o-anh">
+            <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long">
+            <figcaption class="lop-phu">Vịnh Hạ Long</figcaption>
+        </figure>
+        <figure class="o-anh">
+            <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng">
+            <figcaption class="lop-phu">Hang Sơn Đoòng</figcaption>
+        </figure>
+        <figure class="o-anh">
+            <img src="images/3-ban-gioc.jpg" alt="Thác Bản Giốc">
+            <figcaption class="lop-phu">Thác Bản Giốc</figcaption>
+        </figure>
+        <figure class="o-anh">
+            <img src="images/4-fansipan.jpg" alt="Fansipan">
+            <figcaption class="lop-phu">Fansipan</figcaption>
+        </figure>
+        <figure class="o-anh">
+            <img src="images/5-cuu-long.jpg" alt="Đồng bằng sông Cửu Long">
+            <figcaption class="lop-phu">Đồng bằng sông Cửu Long</figcaption>
+        </figure>
+        <figure class="o-anh">
+            <img src="images/6-phong-nha.jpg" alt="Động Phong Nha">
+            <figcaption class="lop-phu">Động Phong Nha</figcaption>
+        </figure>
+    </main>
+</body>
+</html>

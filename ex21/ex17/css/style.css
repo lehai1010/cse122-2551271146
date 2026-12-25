@@ -1,0 +1,131 @@
+/* Bài 17 — Form Validation: thẻ trắng viền cam nhạt trên nền cam kem */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền cam kem #fff7ed; flex canh giữa biểu mẫu cả ngang lẫn dọc */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff7ed;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    padding: 24px;
+}
+
+/* Khung biểu mẫu: rộng cố định 560px, viền cam nhạt, bóng đổ nhẹ */
+.thedk {
+    width: 560px;
+    flex-shrink: 0;      /* không bị flex co lại khi màn hẹp */
+    background: #FFFFFF;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 28px 32px 30px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.06);
+}
+
+/* Tiêu đề form màu cam đậm #c2410c */
+.thedk h1 {
+    margin: 0;
+    color: #c2410c;
+    font-size: 30px;
+}
+
+/* Dòng mô tả xám nhạt, canh khoảng cách xuống cụm input đầu */
+.mo-ta {
+    margin: 8px 0 22px;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+/* Khối từng ô nhập (label + input + thông báo) —
+   lưu ý: class "nut" ở đây là "nhóm nhập liệu", không phải nút bấm */
+.nut {
+    margin-bottom: 16px;
+}
+
+/* Nhãn: khối riêng 1 dòng, in đậm, liên kết with input qua for/id */
+.nut label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Ô nhập chiếm hết chiều ngang thẻ, viền xám dày 2px để dễ thấy đổi màu */
+.nut input {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 17px;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #111827;
+}
+
+/* Focus: bỏ viền mặc định, đổi viền xám đậm hơn một chút */
+.nut input:focus {
+    outline: none;
+    border-color: #9ca3af;
+}
+
+/* Trạng thái LỖI (script thêm class "loi"): viền đỏ, nền đỏ nhạt */
+.nut input.loi {
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+}
+
+/* Trạng thái HỢP LỆ (script thêm class "ok"): viền xanh lá */
+.nut input.ok {
+    border: 2px solid #16a34a;
+    background: #FFFFFF;
+}
+
+/* Dòng thông báo dưới mỗi ô: min-height giữ chỗ để layout không giật
+   khi nội dung rỗng ↔ có chữ */
+.tb {
+    margin: 6px 0 0;
+    min-height: 20px;
+    font-size: 15px;
+    color: #6b7280;
+}
+
+/* Thông báo lỗi: chữ đỏ */
+.tb.loi {
+    color: #dc2626;
+}
+
+/* Thông báo hợp lệ: chữ xanh lá */
+.tb.ok {
+    color: #16a34a;
+}
+
+/* Nút Đăng ký: cam đậm chiếm trọn chiều ngang form
+   (selector > button: chỉ nút là con trực tiếp của form, không dính label/input) */
+.thedk > button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    background: #c2410c;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Hover: cam đậm hơn một bậc */
+.thedk > button:hover {
+    background: #9a3412;
+}
+
+/* Dòng kết quả tổng cuối form: canh giữa, in đậm */
+#tb-ket-qua {
+    text-align: center;
+    font-weight: bold;
+}
