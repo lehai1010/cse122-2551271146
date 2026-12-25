@@ -1,0 +1,154 @@
+/* Bài 16 — Todo List: thẻ trắng Bo góc giữa nền xám tím nhạt */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền trang xám nhạt; flex canh giữa khung ứng dụng cả ngang lẫn dọc */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEF0F5;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    padding: 20px;
+}
+
+/* Khung ứng dụng: rộng cố định 600px, Bo góc 12px, bóng đổ nhẹ */
+.ung-dung {
+    width: 600px;
+    flex-shrink: 0;      /* không bị flex co lại khi màn hẹp */
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;    /* header tràn góc được cắt theo Bo góc */
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+/* Thanh tiêu đề: nền tím đậm #6d28d9, chữ trắng */
+header {
+    background: #6d28d9;
+    color: #FFFFFF;
+    padding: 18px 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Dòng mô tả phụ: giảm nhẹ độ đậm bằng opacity */
+header p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    opacity: 0.92;
+}
+
+/* Thanh nhập liệu: flex hàng ngang [input .........] [Thêm] */
+.thanh-nhap {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+}
+
+/* input flex:1 — chiếm toàn bộ chỗ trống còn lại */
+.thanh-nhap input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid #d9d4f2;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Focus ô nhập: bỏ mặc định, đổi viền sang màu tím thương hiệu */
+.thanh-nhap input:focus {
+    outline: none;
+    border-color: #6d28d9;
+}
+
+/* Nút Thêm: nền tím cùng tông tiêu đề */
+.thanh-nhap button {
+    background: #6d28d9;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 0 26px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Hover nút: tím đậm hơn một bậc */
+.thanh-nhap button:hover {
+    background: #5b21b6;
+}
+
+/* Danh sách công việc: bỏ bullet mặc định của ul */
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 24px;
+}
+
+/* Mỗi công việc: flex hàng ngang [ô kiểm] [tên ....] [Xoá],
+   kẻ nét đứt phân cách; con trỏ bàn tay vì cả dòng click được */
+li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px dashed #ede9fe;
+    cursor: pointer;
+}
+
+/* Ô kiểm giả lập checkbox: vuông 26px viền tím, không co giãn (flex:none) */
+.o-kiem {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #6d28d9;
+    border-radius: 6px;
+    background: #FFFFFF;
+}
+
+/* Tên việc flex:1 — đẩy nút Xoá sang tận cùng bên phải */
+.ten-viec {
+    flex: 1;
+    font-size: 17px;
+    color: #111827;
+}
+
+/* Trạng thái hoàn thành (script gắn class "done" vào <li>):
+   ô kiểm được tô đầy màu tím */
+li.done .o-kiem {
+    background: #6d28d9;
+}
+
+/* ...và tên việc bị gạch ngang, xám lại */
+li.done .ten-viec {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+/* Nút Xoá: nền hồng nhạt chữ đỏ — tín hiệu hành động phá hủy */
+.nut-xoa {
+    background: #fde2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nut-xoa:hover {
+    background: #fbcaca;
+}
+
+/* Chân danh sách: bộ đếm "Còn N việc chưa hoàn thành" */
+.chan-trang {
+    padding: 16px 24px 20px;
+    color: #6b7280;
+    font-size: 15px;
+}

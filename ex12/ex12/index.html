@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã ký tự UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên các thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm</title>
+    <!-- Liên kết tới tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Thẻ bao bọc toàn bộ nội dung ứng dụng ở chính giữa màn hình -->
+    <div class="khung-bai">
+        <!-- 1. Khung tờ lịch ở trên -->
+        <div class="to-lich" id="ket-qua">
+            <div class="nam" id="hien-nam">2026</div>         <!-- Hiển thị năm -->
+            <div class="thang" id="hien-thang">Tháng 12</div> <!-- Hiển thị tháng -->
+            <div class="ngay" id="hien-ngay">24</div>         <!-- Hiển thị ngày lớn ở giữa -->
+            <div class="thu" id="hien-thu">Thứ hai</div>      <!-- Hiển thị thứ trong tuần -->
+        </div>
+
+        <!-- 2. Dòng lời chào ở giữa (tự động thay đổi theo giờ hệ thống) -->
+        <p class="chao" id="loi-chao">Chào buổi sáng!</p>
+
+        <!-- 3. Biểu mẫu nhập ở dưới để người dùng tra cứu ngày bất kỳ -->
+        <form id="form-lich">
+            <!-- Ô nhập Ngày (giới hạn từ 1 đến 31) -->
+            <label for="ngay">Ngày
+                <input type="number" id="ngay" name="ngay" min="1" max="31" value="24">
+            </label>
+            <!-- Ô nhập Tháng (giới hạn từ 1 đến 12) -->
+            <label for="thang">Tháng
+                <input type="number" id="thang" name="thang" min="1" max="12" value="12">
+            </label>
+            <!-- Ô nhập Năm (giới hạn từ 1 đến 9999) -->
+            <label for="nam">Năm
+                <input type="number" id="nam" name="nam" min="1" max="9999" value="2026">
+            </label>
+            <!-- Nút gửi biểu mẫu để cập nhật tờ lịch -->
+            <button type="submit">In lịch</button>
+        </form>
+    </div>
+
+    <!-- Nhúng tệp JavaScript xử lý logic ở cuối body để đảm bảo HTML đã tải xong -->
+    <script src="js/script.js"></script>
+</body>
+</html>

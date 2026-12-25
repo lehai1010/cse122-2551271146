@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator)</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Vỏ máy tính: màn hình + bàn phím, nền tối -->
+    <div class="maytinh">
+        <!-- 1. Màn hình: biểu thức ở trên, kết quả cỡ lớn ở dưới -->
+        <div class="man-hinh">
+            <!-- Dòng nhỏ hiển thị biểu thức đang gõ (\u00A0 = dấu cách để giữ chiều cao dòng) -->
+            <div class="phep-tinh" id="phep-tinh">&nbsp;</div>
+            <!-- Dòng lớn hiển thị kết quả, mặc định là 0 -->
+            <div class="ket-qua" id="ket-qua">0</div>
+        </div>
+
+        <!-- 2. Bàn phím lưới 4 cột × 5 hàng.
+             Mỗi nút mang thuộc tính data-key để script nhận diện phím được bấm
+             (event delegation — chỉ gắn 1 listener duy nhất trên lưới) -->
+        <div class="ban-phim" id="ban-phim">
+            <!-- Hàng 1: xóa, ngoặc, phần trăm, chia -->
+            <button class="nut nut-xoa" data-key="C">C</button>
+            <button class="nut nut-toan-tu" data-key="()">( )</button>
+            <button class="nut nut-toan-tu" data-key="%">%</button>
+            <button class="nut nut-toan-tu" data-key="÷">÷</button>
+
+            <!-- Hàng 2: 7 8 9 nhân -->
+            <button class="nut nut-so" data-key="7">7</button>
+            <button class="nut nut-so" data-key="8">8</button>
+            <button class="nut nut-so" data-key="9">9</button>
+            <button class="nut nut-toan-tu" data-key="×">×</button>
+
+            <!-- Hàng 3: 4 5 6 trừ -->
+            <button class="nut nut-so" data-key="4">4</button>
+            <button class="nut nut-so" data-key="5">5</button>
+            <button class="nut nut-so" data-key="6">6</button>
+            <button class="nut nut-toan-tu" data-key="−">−</button>
+
+            <!-- Hàng 4: 1 2 3 cộng -->
+            <button class="nut nut-so" data-key="1">1</button>
+            <button class="nut nut-so" data-key="2">2</button>
+            <button class="nut nut-so" data-key="3">3</button>
+            <button class="nut nut-toan-tu" data-key="+">+</button>
+
+            <!-- Hàng 5: số 0 chiếm 2 cột, dấu chấm, bằng -->
+            <button class="nut nut-so nut-khong" data-key="0">0</button>
+            <button class="nut nut-so" data-key=".">.</button>
+            <button class="nut nut-bang" data-key="=">=</button>
+        </div>
+    </div>
+
+    <!-- Nhúng JavaScript ở cuối body để DOM đã tải xong trước khi chạy -->
+    <script src="js/script.js"></script>
+</body>
+</html>

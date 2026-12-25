@@ -1,0 +1,76 @@
+/* Bài 14 — Trang chuyên đề "6 Kỳ quan thiên nhiên Việt Nam" */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền trắng toàn trang, chữ xám đậm, font sans-serif mặc định */
+body {
+    margin: 0;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    background: #FFFFFF;
+    color: #333333;
+}
+
+/* 1. Dải tiêu đề: nền xanh lá đậm, chữ vàng, canh giữa */
+header {
+    background: #2E7D32;
+    color: #FFEB3B;
+    text-align: center;
+    padding: 18px;
+}
+
+/* Bỏ margin mặc định của h1 để dải tiêu đề gọn */
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* 2. Đoạn dẫn nhập: chữ nghiêng xanh lá nhạt, kẻ viền dưới ngăn cách */
+.dannhap {
+    color: #1b5e20;
+    font-style: italic;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e0e6df;
+    margin: 0;
+}
+
+/* 3. Lưới 3 cột × 2 hàng: mỗi cột chiếm tỉ lệ bằng nhau (1fr), giãn cách 18px */
+.luoi-ky-quan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 20px 24px;
+}
+
+/* Mỗi thẻ kỳ quan: viền nhạt Bo góc, overflow hidden để ảnh bo theo góc */
+.the {
+    border: 1px solid #e0e6df;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+/* Ảnh đại diện: kéo đầy chiều ngang, cắt theo khung 150px (object-fit: cover),
+   viền dưới xanh lá 3px tạo điểm ngăn với phần chữ */
+.the img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid #2E7D32;
+}
+
+/* Tên kỳ quan: chữ xanh lá đậm */
+.the h2 {
+    color: #2E7D32;
+    font-size: 19px;
+    margin: 14px 16px 8px;
+}
+
+/* Mô tả: giãn dòng dễ đọc */
+.the p {
+    margin: 0 16px 16px;
+    line-height: 1.5;
+}

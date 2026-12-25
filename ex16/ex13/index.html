@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã ký tự UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên các thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 13: Đồng hồ số điện tử thời gian thực (setInterval)</title>
+    <!-- Liên kết tới tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 1. Khung đồng hồ nền đen: 6 chữ số + 2 dấu hai chấm nhấp nháy -->
+    <div class="khung-dong-ho">
+        <!-- Cụm hiển thị Giờ (hàng chục và hàng đơn vị) -->
+        <img class="chu-so" id="gio-chuc" src="images/00.gif" alt="chuc gio">
+        <img class="chu-so" id="gio-dv" src="images/00.gif" alt="don vi gio">
+        <!-- Dấu hai chấm ngăn cách Giờ và Phút -->
+        <img class="hai-cham" src="images/haicham.gif" alt="dau hai cham">
+        <!-- Cụm hiển thị Phút (hàng chục và hàng đơn vị) -->
+        <img class="chu-so" id="phut-chuc" src="images/00.gif" alt="chuc phut">
+        <img class="chu-so" id="phut-dv" src="images/00.gif" alt="don vi phut">
+        <!-- Dấu hai chấm ngăn cách Phút và Giây -->
+        <img class="hai-cham" src="images/haicham.gif" alt="dau hai cham">
+        <!-- Cụm hiển thị Giây (hàng chục và hàng đơn vị) -->
+        <img class="chu-so" id="giay-chuc" src="images/00.gif" alt="chuc giay">
+        <img class="chu-so" id="giay-dv" src="images/00.gif" alt="don vi giay">
+    </div>
+
+    <!-- 2. Lời chào theo giờ hệ thống -->
+    <div class="card-loi-chao">
+        <p class="loi-chao" id="loi-chao">Chào buổi sáng</p>
+    </div>
+
+    <!-- Nhúng tệp JavaScript xử lý đồng hồ thời gian thực ở cuối body -->
+    <script src="js/script.js"></script>
+</body>
+</html>
