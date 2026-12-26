@@ -1,0 +1,156 @@
+/* Bài 21 — Bố cục cổng thông tin 4 vùng với CSS Grid Areas */
+
+/* Mọi phần tử tính kích thước gồm cả padding và border */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    color: #111111;
+    background: #ffffff;
+}
+
+/* Bản đồ vùng CSS Grid thay thẻ <frameset> — KỸ THUẬT CỐT LÕI của bài:
+   1) grid-template-columns: menu 200px cố định | main co giãn (1fr) | qc 160px
+   2) grid-template-areas: vẽ "bản đồ" bằng tên — 2 hàng:
+        "banner banner banner"  => hàng 1: banner trải cả 3 cột
+        "menu   main   qc"      => hàng 2: 3 vùng cạnh nhau
+   3) Mỗi phần tử con chỉ cần khai báo grid-area: <tên> là tự về đúng ô,
+      KHÔNG cần định vị row/column thủ công */
+.cay-luoi {
+    display: grid;
+    grid-template-columns: 200px 1fr 160px;
+    grid-template-areas:
+        "banner banner banner"
+        "menu   main   qc";
+    min-height: 100vh; /* lưới phủ hết chiều cao màn hình */
+}
+
+/* Vùng 1: Banner — nền đỏ #C62828 (giữ Nen_banner.jpg trong images/ theo tài nguyên đề bài).
+   Flex hàng ngang: logo + h1 canh giữa trục đứng, cách nhau 18px */
+.banner {
+    grid-area: banner; /* về ô "banner" trên bản đồ */
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 24px;
+    background-color: #C62828;
+}
+
+/* Logo: cao 48px, width:auto giữ tỉ lệ ảnh gif */
+.banner .logo {
+    height: 48px;
+    width: auto;
+}
+
+/* Tiêu đề hệ thống: trắng, bóng mờ đen giúp nổi trên nền đỏ */
+.banner h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 30px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Vùng 2: Menu dọc bên trái — chuyển sắc #C62828 → #8E0000 (linear-gradient mặc định hướng trên->dưới) */
+.menu {
+    grid-area: menu;
+    background: linear-gradient(#C62828, #8E0000);
+}
+
+/* Mỗi link menu: display:block chiếm cả dòng (vùng bấm rộng),
+   tách nhau bằng viền dưới đen mờ; bỏ gạch chân mặc định của <a> */
+.menu a {
+    display: block;
+    padding: 15px 16px;
+    color: #ffffff;
+    font-size: 16px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* Hover: lớp trắng mờ 12% phủ lên gradient — phản hồi khi rê chuột */
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Vùng 3: Nội dung chính */
+.main {
+    grid-area: main;
+    padding: 24px 32px 40px;
+}
+
+/* Tiêu đề chuyên mục đỏ đậm cùng tông thương hiệu */
+.main h2 {
+    margin: 0 0 18px;
+    color: #C62828;
+    font-size: 28px;
+}
+
+/* Dải gợi ý: nền vàng #FFE188, bỏ bullet (list-style:none)
+   vì <li> được display:inline — chúng nằm ngang như text thường */
+.dan-y {
+    margin: 0 0 22px;
+    padding: 14px 22px;
+    background: #FFE188;
+    border-radius: 8px;
+    list-style: none;
+}
+
+/* Các gợi ý kế nhau trên 1 dòng, đệm phải 14px */
+.dan-y li {
+    display: inline;
+    margin-right: 14px;
+    font-size: 17px;
+}
+
+/* Vì bỏ bullet thật nên VẼ LẠI bullet giả: ::before chèn "• " trước mỗi li */
+.dan-y li::before {
+    content: "• ";
+}
+
+/* Thẻ đề bài: khung viền xám nhạt Bo góc */
+.the-bai {
+    border: 1px solid #e5e6e8;
+    border-radius: 8px;
+    padding: 24px 28px;
+}
+
+.the-bai p {
+    margin: 0 0 14px;
+    font-size: 18px;
+}
+
+/* Đoạn "Trung Tâm Tin học…": căn giữa + bỏ margin đáy (dùng <br> tách 2 dòng) */
+.the-bai .trung-tam {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* Vùng 4: Quảng cáo — cột phải */
+.qc {
+    grid-area: qc;
+    padding: 16px 12px;
+}
+
+/* Ảnh QC: co theo cột 160px, height:auto giữ tỉ lệ, đệm đáy ngăn 2 banner */
+.qc img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 14px;
+}
+
+/* Mobile (≤640px): đổi bản đồ thành 4 hàng — 1 CỘT DỌC,
+   banner/menu/main/qc xếp chồng thay vì trải ngang */
+@media (max-width: 640px) {
+    .cay-luoi {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+}

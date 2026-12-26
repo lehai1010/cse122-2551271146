@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 22: Chuyển đổi giao diện Sáng / Tối với CSS Variables &amp; JS</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Thanh đầu: tiêu đề trái + nút gạt phải (flex space-between) -->
+    <div class="thanh-dau">
+        <h1>Chế độ Tối / Sáng</h1>
+        <!-- Nút gạt: <button> rỗng, viên tròn bên trong là <span class="cham-tron">.
+             aria-label giúp screen reader đọc chức năng (nút không có chữ) -->
+        <button type="button" class="cong-gat" id="cong-gat" aria-label="Chuyển đổi chế độ Tối / Sáng">
+            <span class="cham-tron"></span>
+        </button>
+    </div>
+
+    <main>
+        <!-- 3 thẻ giải thích chính kỹ thuật (nội dung tự tài liệu hóa) -->
+        <div class="the">
+            <h3>Biến CSS (CSS Variables)</h3>
+            <p>Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.toi</code>.</p>
+        </div>
+
+        <div class="the">
+            <h3>Chuyển đổi bằng JavaScript</h3>
+            <p>Nút gạt thêm/bỏ class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần tự đổi màu.</p>
+        </div>
+
+        <div class="the">
+            <h3>Chuyển màu mượt</h3>
+            <p>Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.</p>
+        </div>
+
+        <!-- Dòng trạng thái: script cập nhật nội dung sau mỗi lần gạt -->
+        <p class="trang-thai" id="trang-thai">Đây là giao diện ở chế độ SÁNG (đang bật).</p>
+    </main>
+
+    <!-- Nhúng JavaScript ở cuối body để DOM đã tải xong trước khi chạy -->
+    <script src="js/script.js"></script>
+</body>
+</html>

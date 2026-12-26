@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bảng mã UTF-8 để hiển thị tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- Thiết lập tỷ lệ hiển thị chuẩn trên thiết bị di động (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tiêu đề trang hiển thị trên tab trình duyệt -->
+    <title>Bài 18: Bài viết "Bông điên điển" &amp; Danh sách ẩm thực 2 cột</title>
+    <!-- Liên kết tệp CSS định dạng giao diện -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Tiêu đề bài báo 2 dòng: chữ lớn "Bông điên điển" + phụ đề trong <span>
+         (CSS display:block đẩy span xuống dòng riêng) -->
+    <h1>Bông điên điển<span>Món ngon mùa nước nổi</span></h1>
+
+    <!-- Bố cục bài viết: CSS Grid 2 cột — cột trái 2fr (đoạn văn), cột phải 1fr (ảnh) -->
+    <div class="cot-bai">
+        <!-- Cột trái: 2 đoạn văn thân bài -->
+        <div>
+            <p>Mỗi năm, vào đầu mùa nước nổi, những cây điên điển bên bờ sông, bờ rạch lại xanh tươi trở lại, trổ đầy hoa vàng rực giữa vùng lũ Đồng bằng sông Cửu Long.</p>
+            <p>Trước đây, người dân nghèo dùng bông điên điển nấu cháo cầm cự qua tháng ngày khó khăn. Ngày nay, bông điên điển trở thành món ngon: làm dưa chỉ cần ngâm với giá sống trong nước muối vừa mặn, ba ngày sau là có dĩa dưa chua giòn chấm nước tương ớt.</p>
+        </div>
+        <!-- Cột phải: ảnh minh họa, alt mô tả nội dung ảnh -->
+        <div>
+            <img src="images/diendien.jpg" alt="Bông điên điển">
+        </div>
+    </div>
+
+    <!-- aside: khối nội dung phụ (không thuộc thân bài) — hộp danh sách món ăn -->
+    <aside>
+        <h2>Hương vị miền Nam</h2>
+        <!-- Danh sách 7 món: CSS biến thành 2 cột (columns: 2),
+             bullet thay bằng ảnh mũi tên arrow.gif qua list-style-image -->
+        <ul>
+            <li>Bánh tráng Mỹ Lồng, bánh phồng Sơn Đốc</li>
+            <li>Dồi lươn rim nước cốt dừa</li>
+            <li>Bún mắm</li>
+            <li>Bún nước lèo Sóc Trăng</li>
+            <li>Nem lai Vung</li>
+            <li>Cốm dẹp</li>
+            <li>Bưởi Tân Triều</li>
+        </ul>
+    </aside>
+</body>
+</html>
